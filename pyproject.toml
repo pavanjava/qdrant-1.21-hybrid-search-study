@@ -1,0 +1,20 @@
+[project]
+name = "qdrant-1-21-hybrid-search"
+version = "0.1.0"
+description = "Does reading less in Qdrant 1.21 hybrid search lose relevant documents?"
+readme = "README.md"
+authors = [
+    { name = "mantha pavan kumar", email = "manthapavankumar11@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "ir-datasets>=0.6.3",
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "python-dotenv>=1.2.5",
+    "qdrant-client>=1.21,<1.22",
+    "sentence-transformers>=6.3.0",
+    "torch>=2.16.0",
+    "torchvision>=0.29.2",
+    "transformers>=5.27.1",
+]

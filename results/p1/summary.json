@@ -1,0 +1,87 @@
+{
+  "saved_at": "2026-12-28T20:40:08+0530",
+  "points": 171332,
+  "segments": 8,
+  "status": "green",
+  "indexed_vectors": 341572,
+  "ingestion_seconds": {
+    "dataset_load": 1.904297832865268,
+    "dense_model_load": 11.387085124850273,
+    "sparse_model_load": 1.4288932499475777,
+    "dense_encode": 10499.678741412703,
+    "sparse_encode": 2045.0556426630355,
+    "upload": 97.26200037496164,
+    "indexing_wait": 34.5023904168047,
+    "total": 12691.219051075168
+  },
+  "throughput_per_second": {
+    "dense_encode_docs": 16.317832594652106,
+    "sparse_encode_docs": 83.7786495515078,
+    "upload_points": 1761.5512670877201
+  },
+  "query_encode_ms": {
+    "dense_text": 23.941110065206885,
+    "dense_narrative": 25.534295793622732,
+    "sparse_text": 10.249500861391425,
+    "sparse_narrative": 11.416899170726538
+  },
+  "disk_bytes": {
+    "dataset": 166844812,
+    "dense_model": 1521142043,
+    "sparse_model": 63331222,
+    "dense_vector_cache": 526354952,
+    "sparse_vector_cache": 272386056,
+    "collection_allocated": 1040891904,
+    "collection_apparent": 1553210723,
+    "collection_per_document": 6075.291854411318,
+    "collection_by_component": {
+      "dense_originals": 526409728,
+      "dense_quantized": 34451456,
+      "id_tracker.deleted": 32768,
+      "id_tracker.mappings": 2228224,
+      "id_tracker.versions": 1376256,
+      "metadata": 32768,
+      "mutable_id_tracker.mappings": 16384,
+      "mutable_id_tracker.versions": 12288,
+      "payload_index": 32768,
+      "payload_storage": 40554496,
+      "segment.json": 32768,
+      "vector_index-dense": 5148672,
+      "vector_index-sparse": 188891136,
+      "vector_storage-sparse": 201715712,
+      "version.info": 32768,
+      "wal": 39923712
+    }
+  },
+  "memory_bytes": {
+    "peak_process": 7616806912,
+    "container_all_collections": 4160122880
+  },
+  "corpus": {
+    "documents": 171332,
+    "tokens": {
+      "min": 2,
+      "median": 242.0,
+      "max": 36458
+    },
+    "dense_tokens": {
+      "min": 9,
+      "median": 232.0,
+      "max": 32943
+    },
+    "dense_encoded_on_cpu": 21,
+    "dense_over_model_context": 5,
+    "over_token_limit": 9362,
+    "empty_abstracts": 42140,
+    "document_nonzeros": {
+      "min": 6,
+      "median": 206.0,
+      "max": 971
+    },
+    "narrative_query_nonzeros": {
+      "min": 36,
+      "median": 85.5,
+      "max": 252
+    }
+  }
+}

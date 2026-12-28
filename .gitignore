@@ -1,0 +1,10 @@
+.env
+cache/
+logs/
+__pycache__/
+venv/
+.DS_Store
+*.pyc
+.ruff_cache/
+.idea/
+*.iml

@@ -1,0 +1,1696 @@
+{
+  "saved_at": "2026-12-28T20:52:59+0530",
+  "runs": [
+    {
+      "name": "exact_dense",
+      "mean": {
+        "ndcg@10": 0.7138096904399563,
+        "ndcg@100": 0.5190638776147147,
+        "mrr@10": 0.9073333333333333,
+        "map@100": 0.09682785404792081,
+        "precision@10": 0.7539999999999999,
+        "recall@10": 0.018839982561631947,
+        "recall@100": 0.12383624178779627,
+        "hit@1": 0.86,
+        "hit@10": 0.98,
+        "judged@10": 0.8059999999999999
+      },
+      "latency": {
+        "samples": 250,
+        "p50_ms": 35.86258366703987,
+        "p95_ms": 37.88204595912248,
+        "p99_ms": 40.335434493608766,
+        "mean_ms": 36.05514468997717,
+        "min_ms": 33.62308256328106,
+        "max_ms": 42.94695798307657,
+        "queries_per_second": 27.735292940815356
+      }
+    },
+    {
+      "name": "dense_by_segment_os1",
+      "mean": {
+        "ndcg@10": 0.7135976699851508,
+        "ndcg@100": 0.5183902157832675,
+        "mrr@10": 0.8906666666666666,
+        "map@100": 0.09655608654354732,
+        "precision@10": 0.7539999999999998,
+        "recall@10": 0.018766916089367383,
+        "recall@100": 0.12341607681911296,
+        "hit@1": 0.84,
+        "hit@10": 0.96,
+        "judged@10": 0.8059999999999999
+      },
+      "latency": {
+        "samples": 250,
+        "p50_ms": 4.21247910708189,
+        "p95_ms": 6.597549701109522,
+        "p99_ms": 7.470346293412148,
+        "mean_ms": 4.389426266774535,
+        "min_ms": 2.8357496485114098,
+        "max_ms": 9.819707833230495,
+        "queries_per_second": 227.82020683874617
+      },
+      "branch": "dense",
+      "strategy": "by_segment",
+      "oversampling": 1.0,
+      "disk_read_bytes": 0,
+      "disk_read_operations": 0,
+      "versus_exact": {
+        "baseline": "exact_dense",
+        "overlap@10": 0.9940000000000001,
+        "lost": {
+          "lost_documents": 3,
+          "queries_with_loss": 3,
+          "relevant": 1,
+          "relevant_share": 0.3333333333333333,
+          "relevant_share_ci95": [
+            0.0,
+            1.0
+          ],
+          "not_relevant": 1,
+          "not_relevant_share": 0.3333333333333333,
+          "not_relevant_share_ci95": [
+            0.0,
+            1.0
+          ],
+          "unjudged": 1,
+          "unjudged_share": 0.3333333333333333,
+          "unjudged_share_ci95": [
+            0.0,
+            1.0
+          ]
+        },
+        "difference": {
+          "ndcg@10": {
+            "mean": -0.00021202045480542525,
+            "ci95": [
+              -0.005776322031658846,
+              0.004065800032353345
+            ],
+            "queries_better": 2,
+            "queries_worse": 1
+          },
+          "recall@100": {
+            "mean": -0.0004201649686833257,
+            "ci95": [
+              -0.0013477225102246442,
+              0.00034233192407192
+            ],
+            "queries_better": 9,
+            "queries_worse": 10
+          },
+          "mrr@10": {
+            "mean": -0.016666666666666666,
+            "ci95": [
+              -0.06,
+              0.01
+            ],
+            "queries_better": 1,
+            "queries_worse": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "hybrid_by_segment_os1",
+      "mean": {
+        "ndcg@10": 0.6915578654996591,
+        "ndcg@100": 0.5249496922228029,
+        "mrr@10": 0.8640000000000001,
+        "map@100": 0.101325062439667,
+        "precision@10": 0.728,
+        "recall@10": 0.018178306082992257,
+        "recall@100": 0.12918221720806713,
+        "hit@1": 0.8,
+        "hit@10": 0.96,
+        "judged@10": 0.7959999999999999
+      },
+      "latency": {
+        "samples": 250,
+        "p50_ms": 5.5450627114623785,
+        "p95_ms": 7.320537557825445,
+        "p99_ms": 8.491491721943019,
+        "mean_ms": 5.703448615968227,
+        "min_ms": 3.928583115339279,
+        "max_ms": 13.620416168123484,
+        "queries_per_second": 175.33251675140028
+      },
+      "branch": "hybrid",
+      "strategy": "by_segment",
+      "oversampling": 1.0,
+      "disk_read_bytes": 0,
+      "disk_read_operations": 0
+    },
+    {
+      "name": "dense_by_segment_os2",
+      "mean": {
+        "ndcg@10": 0.7116087727769755,
+        "ndcg@100": 0.5177315860286528,
+        "mrr@10": 0.8873333333333333,
+        "map@100": 0.0965253333536768,
+        "precision@10": 0.7519999999999999,
+        "recall@10": 0.018735270519747133,
+        "recall@100": 0.12339863343106333,
+        "hit@1": 0.84,
+        "hit@10": 0.96,
+        "judged@10": 0.8039999999999999
+      },
+      "latency": {
+        "samples": 250,
+        "p50_ms": 4.318645689636469,
+        "p95_ms": 5.661073001101613,
+        "p99_ms": 6.80460105184465,
+        "mean_ms": 4.282222783192992,
+        "min_ms": 3.145459108054638,
+        "max_ms": 8.991958573460579,
+        "queries_per_second": 233.52358124029246
+      },
+      "branch": "dense",
+      "strategy": "by_segment",
+      "oversampling": 2.0,
+      "disk_read_bytes": 0,
+      "disk_read_operations": 0,
+      "versus_exact": {
+        "baseline": "exact_dense",
+        "overlap@10": 0.998,
+        "lost": {
+          "lost_documents": 1,
+          "queries_with_loss": 1,
+          "relevant": 1,
+          "relevant_share": 1.0,
+          "relevant_share_ci95": [
+            1.0,
+            1.0
+          ],
+          "not_relevant": 0,
+          "not_relevant_share": 0.0,
+          "not_relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "unjudged": 0,
+          "unjudged_share": 0.0,
+          "unjudged_share_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "difference": {
+          "ndcg@10": {
+            "mean": -0.0022009176629808015,
+            "ci95": [
+              -0.006602752988942405,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 1
+          },
+          "recall@100": {
+            "mean": -0.00043760835673291673,
+            "ci95": [
+              -0.0009187230458838755,
+              -4.8401588274767223e-05
+            ],
+            "queries_better": 2,
+            "queries_worse": 8
+          },
+          "mrr@10": {
+            "mean": -0.02,
+            "ci95": [
+              -0.06,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "hybrid_by_segment_os2",
+      "mean": {
+        "ndcg@10": 0.6915260955148352,
+        "ndcg@100": 0.5249398400156456,
+        "mrr@10": 0.8640000000000001,
+        "map@100": 0.10145735754914385,
+        "precision@10": 0.728,
+        "recall@10": 0.018178306082992257,
+        "recall@100": 0.12936959774652185,
+        "hit@1": 0.8,
+        "hit@10": 0.96,
+        "judged@10": 0.7939999999999999
+      },
+      "latency": {
+        "samples": 250,
+        "p50_ms": 5.836666561663151,
+        "p95_ms": 7.040087459608912,
+        "p99_ms": 7.747092051431537,
+        "mean_ms": 5.843238845467567,
+        "min_ms": 4.546415992081165,
+        "max_ms": 9.77783277630806,
+        "queries_per_second": 171.13796414049912
+      },
+      "branch": "hybrid",
+      "strategy": "by_segment",
+      "oversampling": 2.0,
+      "disk_read_bytes": 0,
+      "disk_read_operations": 0
+    },
+    {
+      "name": "dense_by_segment_os4",
+      "mean": {
+        "ndcg@10": 0.7138096904399563,
+        "ndcg@100": 0.5187669627151625,
+        "mrr@10": 0.9073333333333333,
+        "map@100": 0.09672156001489576,
+        "precision@10": 0.7539999999999999,
+        "recall@10": 0.018839982561631947,
+        "recall@100": 0.12361129274401512,
+        "hit@1": 0.86,
+        "hit@10": 0.98,
+        "judged@10": 0.8059999999999999
+      },
+      "latency": {
+        "samples": 250,
+        "p50_ms": 5.490187555551529,
+        "p95_ms": 9.361112583428621,
+        "p99_ms": 19.814475639723206,
+        "mean_ms": 6.22663632966578,
+        "min_ms": 4.2465003207325935,
+        "max_ms": 29.10758275538683,
+        "queries_per_second": 160.60035419696268
+      },
+      "branch": "dense",
+      "strategy": "by_segment",
+      "oversampling": 4.0,
+      "disk_read_bytes": 20480,
+      "disk_read_operations": 5,
+      "versus_exact": {
+        "baseline": "exact_dense",
+        "overlap@10": 1.0,
+        "lost": {
+          "lost_documents": 0,
+          "queries_with_loss": 0,
+          "relevant": 0,
+          "relevant_share": null,
+          "relevant_share_ci95": null,
+          "not_relevant": 0,
+          "not_relevant_share": null,
+          "not_relevant_share_ci95": null,
+          "unjudged": 0,
+          "unjudged_share": null,
+          "unjudged_share_ci95": null
+        },
+        "difference": {
+          "ndcg@10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 0
+          },
+          "recall@100": {
+            "mean": -0.00022494904378114356,
+            "ci95": [
+              -0.0006625626994984038,
+              9.63855421686749e-05
+            ],
+            "queries_better": 1,
+            "queries_worse": 2
+          },
+          "mrr@10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "hybrid_by_segment_os4",
+      "mean": {
+        "ndcg@10": 0.693727013177816,
+        "ndcg@100": 0.5251250617402841,
+        "mrr@10": 0.884,
+        "map@100": 0.10147949559433118,
+        "precision@10": 0.7299999999999999,
+        "recall@10": 0.018283018124877072,
+        "recall@100": 0.1293637167902969,
+        "hit@1": 0.82,
+        "hit@10": 0.98,
+        "judged@10": 0.7959999999999999
+      },
+      "latency": {
+        "samples": 250,
+        "p50_ms": 6.481916876509786,
+        "p95_ms": 7.792433630675077,
+        "p99_ms": 9.495032192207866,
+        "mean_ms": 6.576443964615464,
+        "min_ms": 4.592542070895433,
+        "max_ms": 12.476458214223385,
+        "queries_per_second": 152.0578606585104
+      },
+      "branch": "hybrid",
+      "strategy": "by_segment",
+      "oversampling": 4.0,
+      "disk_read_bytes": 0,
+      "disk_read_operations": 0
+    },
+    {
+      "name": "dense_by_shard_os1",
+      "mean": {
+        "ndcg@10": 0.7135976699851508,
+        "ndcg@100": 0.5157810023163889,
+        "mrr@10": 0.8906666666666666,
+        "map@100": 0.09546655434237106,
+        "precision@10": 0.7539999999999998,
+        "recall@10": 0.018766916089367383,
+        "recall@100": 0.12231960410887228,
+        "hit@1": 0.84,
+        "hit@10": 0.96,
+        "judged@10": 0.8059999999999999
+      },
+      "latency": {
+        "samples": 250,
+        "p50_ms": 4.516541725024581,
+        "p95_ms": 6.138946278952061,
+        "p99_ms": 8.91034654341638,
+        "mean_ms": 4.551815640181303,
+        "min_ms": 2.8192498721182346,
+        "max_ms": 12.584582902491093,
+        "queries_per_second": 219.69255326873676
+      },
+      "branch": "dense",
+      "strategy": "by_shard",
+      "oversampling": 1.0,
+      "disk_read_bytes": 12288,
+      "disk_read_operations": 3,
+      "versus_exact": {
+        "baseline": "exact_dense",
+        "overlap@10": 0.9919999999999999,
+        "lost": {
+          "lost_documents": 4,
+          "queries_with_loss": 4,
+          "relevant": 1,
+          "relevant_share": 0.25,
+          "relevant_share_ci95": [
+            0.0,
+            1.0
+          ],
+          "not_relevant": 1,
+          "not_relevant_share": 0.25,
+          "not_relevant_share_ci95": [
+            0.0,
+            1.0
+          ],
+          "unjudged": 2,
+          "unjudged_share": 0.5,
+          "unjudged_share_ci95": [
+            0.0,
+            1.0
+          ]
+        },
+        "difference": {
+          "ndcg@10": {
+            "mean": -0.00021202045480542525,
+            "ci95": [
+              -0.005776322031658846,
+              0.004065800032353345
+            ],
+            "queries_better": 2,
+            "queries_worse": 1
+          },
+          "recall@100": {
+            "mean": -0.0015166376789239643,
+            "ci95": [
+              -0.003506947715299788,
+              0.0003107971724879277
+            ],
+            "queries_better": 21,
+            "queries_worse": 23
+          },
+          "mrr@10": {
+            "mean": -0.016666666666666666,
+            "ci95": [
+              -0.06,
+              0.01
+            ],
+            "queries_better": 1,
+            "queries_worse": 1
+          }
+        }
+      },
+      "versus": {
+        "baseline": "dense_by_segment_os1",
+        "overlap@10": 0.998,
+        "lost": {
+          "lost_documents": 1,
+          "queries_with_loss": 1,
+          "relevant": 0,
+          "relevant_share": 0.0,
+          "relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "not_relevant": 0,
+          "not_relevant_share": 0.0,
+          "not_relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "unjudged": 1,
+          "unjudged_share": 1.0,
+          "unjudged_share_ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "difference": {
+          "ndcg@10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 0
+          },
+          "recall@100": {
+            "mean": -0.0010964727102406387,
+            "ci95": [
+              -0.002835516477765393,
+              0.0005205959630038142
+            ],
+            "queries_better": 22,
+            "queries_worse": 21
+          },
+          "mrr@10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "hybrid_by_shard_os1",
+      "mean": {
+        "ndcg@10": 0.6913785245588211,
+        "ndcg@100": 0.5238970382419723,
+        "mrr@10": 0.8640000000000001,
+        "map@100": 0.1010906054825359,
+        "precision@10": 0.728,
+        "recall@10": 0.018178306082992257,
+        "recall@100": 0.1290268050484148,
+        "hit@1": 0.8,
+        "hit@10": 0.96,
+        "judged@10": 0.7959999999999999
+      },
+      "latency": {
+        "samples": 250,
+        "p50_ms": 5.517896031960845,
+        "p95_ms": 7.030739961192011,
+        "p99_ms": 9.002494188025587,
+        "mean_ms": 5.510572860017419,
+        "min_ms": 3.8177920505404472,
+        "max_ms": 11.552624870091677,
+        "queries_per_second": 181.469336383448
+      },
+      "branch": "hybrid",
+      "strategy": "by_shard",
+      "oversampling": 1.0,
+      "disk_read_bytes": 0,
+      "disk_read_operations": 0,
+      "versus": {
+        "baseline": "hybrid_by_segment_os1",
+        "overlap@10": 0.998,
+        "lost": {
+          "lost_documents": 1,
+          "queries_with_loss": 1,
+          "relevant": 0,
+          "relevant_share": 0.0,
+          "relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "not_relevant": 0,
+          "not_relevant_share": 0.0,
+          "not_relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "unjudged": 1,
+          "unjudged_share": 1.0,
+          "unjudged_share_ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "difference": {
+          "ndcg@10": {
+            "mean": -0.00017934094083796204,
+            "ci95": [
+              -0.0005380228225138861,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 1
+          },
+          "recall@100": {
+            "mean": -0.00015541215965229798,
+            "ci95": [
+              -0.0009665902954509965,
+              0.0006238283171183209
+            ],
+            "queries_better": 13,
+            "queries_worse": 13
+          },
+          "mrr@10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "dense_by_shard_os2",
+      "mean": {
+        "ndcg@10": 0.7116087727769755,
+        "ndcg@100": 0.5174135446833646,
+        "mrr@10": 0.8873333333333333,
+        "map@100": 0.09629462880420953,
+        "precision@10": 0.7519999999999999,
+        "recall@10": 0.018735270519747133,
+        "recall@100": 0.12322261301081332,
+        "hit@1": 0.84,
+        "hit@10": 0.96,
+        "judged@10": 0.8039999999999999
+      },
+      "latency": {
+        "samples": 250,
+        "p50_ms": 4.694895585998893,
+        "p95_ms": 8.940376969985662,
+        "p99_ms": 16.331496862694596,
+        "mean_ms": 5.322071820497513,
+        "min_ms": 3.1561655923724174,
+        "max_ms": 31.604832969605923,
+        "queries_per_second": 187.896750312272
+      },
+      "branch": "dense",
+      "strategy": "by_shard",
+      "oversampling": 2.0,
+      "disk_read_bytes": 40960,
+      "disk_read_operations": 10,
+      "versus_exact": {
+        "baseline": "exact_dense",
+        "overlap@10": 0.996,
+        "lost": {
+          "lost_documents": 2,
+          "queries_with_loss": 2,
+          "relevant": 1,
+          "relevant_share": 0.5,
+          "relevant_share_ci95": [
+            0.0,
+            1.0
+          ],
+          "not_relevant": 0,
+          "not_relevant_share": 0.0,
+          "not_relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "unjudged": 1,
+          "unjudged_share": 0.5,
+          "unjudged_share_ci95": [
+            0.0,
+            1.0
+          ]
+        },
+        "difference": {
+          "ndcg@10": {
+            "mean": -0.0022009176629808015,
+            "ci95": [
+              -0.006602752988942405,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 1
+          },
+          "recall@100": {
+            "mean": -0.0006136287769829488,
+            "ci95": [
+              -0.0013137922768079132,
+              3.235854908607094e-05
+            ],
+            "queries_better": 7,
+            "queries_worse": 16
+          },
+          "mrr@10": {
+            "mean": -0.02,
+            "ci95": [
+              -0.06,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 1
+          }
+        }
+      },
+      "versus": {
+        "baseline": "dense_by_segment_os2",
+        "overlap@10": 0.998,
+        "lost": {
+          "lost_documents": 1,
+          "queries_with_loss": 1,
+          "relevant": 0,
+          "relevant_share": 0.0,
+          "relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "not_relevant": 0,
+          "not_relevant_share": 0.0,
+          "not_relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "unjudged": 1,
+          "unjudged_share": 1.0,
+          "unjudged_share_ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "difference": {
+          "ndcg@10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 0
+          },
+          "recall@100": {
+            "mean": -0.00017602042025003205,
+            "ci95": [
+              -0.000719728727638729,
+              0.0003848285267555881
+            ],
+            "queries_better": 5,
+            "queries_worse": 9
+          },
+          "mrr@10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "hybrid_by_shard_os2",
+      "mean": {
+        "ndcg@10": 0.6915260955148352,
+        "ndcg@100": 0.5252603424656662,
+        "mrr@10": 0.8640000000000001,
+        "map@100": 0.10152939409735272,
+        "precision@10": 0.728,
+        "recall@10": 0.018178306082992257,
+        "recall@100": 0.1295588436726225,
+        "hit@1": 0.8,
+        "hit@10": 0.96,
+        "judged@10": 0.7939999999999999
+      },
+      "latency": {
+        "samples": 250,
+        "p50_ms": 5.880124866962433,
+        "p95_ms": 7.830800022929906,
+        "p99_ms": 9.293083404190837,
+        "mean_ms": 5.94482103176415,
+        "min_ms": 3.8078338839113712,
+        "max_ms": 9.674333035945892,
+        "queries_per_second": 168.2136425397563
+      },
+      "branch": "hybrid",
+      "strategy": "by_shard",
+      "oversampling": 2.0,
+      "disk_read_bytes": 16384,
+      "disk_read_operations": 4,
+      "versus": {
+        "baseline": "hybrid_by_segment_os2",
+        "overlap@10": 0.998,
+        "lost": {
+          "lost_documents": 1,
+          "queries_with_loss": 1,
+          "relevant": 0,
+          "relevant_share": 0.0,
+          "relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "not_relevant": 0,
+          "not_relevant_share": 0.0,
+          "not_relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "unjudged": 1,
+          "unjudged_share": 1.0,
+          "unjudged_share_ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "difference": {
+          "ndcg@10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 0
+          },
+          "recall@100": {
+            "mean": 0.00018924592610063907,
+            "ci95": [
+              -0.00013084173135536578,
+              0.0005236925824926727
+            ],
+            "queries_better": 7,
+            "queries_worse": 3
+          },
+          "mrr@10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "dense_by_shard_os4",
+      "mean": {
+        "ndcg@10": 0.7138096904399563,
+        "ndcg@100": 0.5179391291711896,
+        "mrr@10": 0.9073333333333333,
+        "map@100": 0.09642262472817792,
+        "precision@10": 0.7539999999999999,
+        "recall@10": 0.018839982561631947,
+        "recall@100": 0.12322640428204791,
+        "hit@1": 0.86,
+        "hit@10": 0.98,
+        "judged@10": 0.8059999999999999
+      },
+      "latency": {
+        "samples": 250,
+        "p50_ms": 5.102999974042177,
+        "p95_ms": 6.647858233191072,
+        "p99_ms": 8.545256773941217,
+        "mean_ms": 5.2419761791825294,
+        "min_ms": 3.6838329397141933,
+        "max_ms": 13.220540713518858,
+        "queries_per_second": 190.7677497603484
+      },
+      "branch": "dense",
+      "strategy": "by_shard",
+      "oversampling": 4.0,
+      "disk_read_bytes": 16384,
+      "disk_read_operations": 4,
+      "versus_exact": {
+        "baseline": "exact_dense",
+        "overlap@10": 0.998,
+        "lost": {
+          "lost_documents": 1,
+          "queries_with_loss": 1,
+          "relevant": 0,
+          "relevant_share": 0.0,
+          "relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "not_relevant": 0,
+          "not_relevant_share": 0.0,
+          "not_relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "unjudged": 1,
+          "unjudged_share": 1.0,
+          "unjudged_share_ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "difference": {
+          "ndcg@10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 0
+          },
+          "recall@100": {
+            "mean": -0.000609837505748341,
+            "ci95": [
+              -0.001196946727091664,
+              -0.00010127358950860837
+            ],
+            "queries_better": 4,
+            "queries_worse": 10
+          },
+          "mrr@10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 0
+          }
+        }
+      },
+      "versus": {
+        "baseline": "dense_by_segment_os4",
+        "overlap@10": 0.998,
+        "lost": {
+          "lost_documents": 1,
+          "queries_with_loss": 1,
+          "relevant": 0,
+          "relevant_share": 0.0,
+          "relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "not_relevant": 0,
+          "not_relevant_share": 0.0,
+          "not_relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "unjudged": 1,
+          "unjudged_share": 1.0,
+          "unjudged_share_ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "difference": {
+          "ndcg@10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 0
+          },
+          "recall@100": {
+            "mean": -0.00038488846196719747,
+            "ci95": [
+              -0.0008337116515453991,
+              -1.9077422564821354e-05
+            ],
+            "queries_better": 3,
+            "queries_worse": 8
+          },
+          "mrr@10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "hybrid_by_shard_os4",
+      "mean": {
+        "ndcg@10": 0.693727013177816,
+        "ndcg@100": 0.5252289936430746,
+        "mrr@10": 0.884,
+        "map@100": 0.10156984275382747,
+        "precision@10": 0.7299999999999999,
+        "recall@10": 0.018283018124877072,
+        "recall@100": 0.12948316854237707,
+        "hit@1": 0.82,
+        "hit@10": 0.98,
+        "judged@10": 0.7959999999999999
+      },
+      "latency": {
+        "samples": 250,
+        "p50_ms": 6.624541245400906,
+        "p95_ms": 7.923570275306702,
+        "p99_ms": 9.849081924185155,
+        "mean_ms": 6.712997147813439,
+        "min_ms": 4.814499989151955,
+        "max_ms": 12.358957901597023,
+        "queries_per_second": 148.964758658615
+      },
+      "branch": "hybrid",
+      "strategy": "by_shard",
+      "oversampling": 4.0,
+      "disk_read_bytes": 77824,
+      "disk_read_operations": 19,
+      "versus": {
+        "baseline": "hybrid_by_segment_os4",
+        "overlap@10": 0.998,
+        "lost": {
+          "lost_documents": 1,
+          "queries_with_loss": 1,
+          "relevant": 0,
+          "relevant_share": 0.0,
+          "relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "not_relevant": 0,
+          "not_relevant_share": 0.0,
+          "not_relevant_share_ci95": [
+            0.0,
+            0.0
+          ],
+          "unjudged": 1,
+          "unjudged_share": 1.0,
+          "unjudged_share_ci95": [
+            1.0,
+            1.0
+          ]
+        },
+        "difference": {
+          "ndcg@10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 0
+          },
+          "recall@100": {
+            "mean": 0.00011945175208015745,
+            "ci95": [
+              -0.00011095946821705895,
+              0.0003781005343508066
+            ],
+            "queries_better": 5,
+            "queries_worse": 3
+          },
+          "mrr@10": {
+            "mean": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "queries_better": 0,
+            "queries_worse": 0
+          }
+        }
+      }
+    }
+  ],
+  "cold": [
+    {
+      "trial": 0,
+      "branch": "dense",
+      "strategy": "by_segment",
+      "oversampling": 1.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 13.561958447098732,
+        "p95_ms": 27.874258719384667,
+        "p99_ms": 51.466910247690926,
+        "mean_ms": 16.191025003790855,
+        "min_ms": 6.926374975591898,
+        "max_ms": 63.806417398154736,
+        "queries_per_second": 61.76261229698965
+      },
+      "disk_read_bytes": 142950400,
+      "disk_read_operations": 23166
+    },
+    {
+      "trial": 0,
+      "branch": "hybrid",
+      "strategy": "by_segment",
+      "oversampling": 1.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 20.908354548737407,
+        "p95_ms": 71.75527717918155,
+        "p99_ms": 141.76957522518916,
+        "mean_ms": 28.757915748283267,
+        "min_ms": 8.461082819849253,
+        "max_ms": 183.5855827666819,
+        "queries_per_second": 34.7730346229871
+      },
+      "disk_read_bytes": 317165568,
+      "disk_read_operations": 64355
+    },
+    {
+      "trial": 0,
+      "branch": "dense",
+      "strategy": "by_segment",
+      "oversampling": 2.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 15.990374842658639,
+        "p95_ms": 57.31370442081241,
+        "p99_ms": 141.24174019787432,
+        "mean_ms": 23.185323979705572,
+        "min_ms": 6.788457743823528,
+        "max_ms": 215.8335419371724,
+        "queries_per_second": 43.13073221988675
+      },
+      "disk_read_bytes": 261156864,
+      "disk_read_operations": 45800
+    },
+    {
+      "trial": 0,
+      "branch": "hybrid",
+      "strategy": "by_segment",
+      "oversampling": 2.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 21.735250484198332,
+        "p95_ms": 83.0765562830492,
+        "p99_ms": 185.31123577617075,
+        "mean_ms": 31.80348241701722,
+        "min_ms": 10.683875065296888,
+        "max_ms": 264.3822906538844,
+        "queries_per_second": 31.443097547862426
+      },
+      "disk_read_bytes": 377954304,
+      "disk_read_operations": 74843
+    },
+    {
+      "trial": 0,
+      "branch": "dense",
+      "strategy": "by_segment",
+      "oversampling": 4.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 15.083812642842531,
+        "p95_ms": 73.37080186698581,
+        "p99_ms": 209.89500493276824,
+        "mean_ms": 27.17137505300343,
+        "min_ms": 6.23695831745863,
+        "max_ms": 304.88687474280596,
+        "queries_per_second": 36.803437369264216
+      },
+      "disk_read_bytes": 359747584,
+      "disk_read_operations": 63937
+    },
+    {
+      "trial": 0,
+      "branch": "hybrid",
+      "strategy": "by_segment",
+      "oversampling": 4.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 22.22725050523877,
+        "p95_ms": 103.67998979054381,
+        "p99_ms": 241.65807282086416,
+        "mean_ms": 36.06744172051549,
+        "min_ms": 9.321833960711956,
+        "max_ms": 356.96783382445574,
+        "queries_per_second": 27.725836718582425
+      },
+      "disk_read_bytes": 461512704,
+      "disk_read_operations": 88848
+    },
+    {
+      "trial": 0,
+      "branch": "dense",
+      "strategy": "by_shard",
+      "oversampling": 1.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 7.425186922773719,
+        "p95_ms": 25.5490440642461,
+        "p99_ms": 66.05598534923037,
+        "mean_ms": 11.087497491389513,
+        "min_ms": 5.276917014271021,
+        "max_ms": 91.49341704323888,
+        "queries_per_second": 90.19167767808689
+      },
+      "disk_read_bytes": 72740864,
+      "disk_read_operations": 14724
+    },
+    {
+      "trial": 0,
+      "branch": "hybrid",
+      "strategy": "by_shard",
+      "oversampling": 1.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 13.232395984232426,
+        "p95_ms": 53.09507886413483,
+        "p99_ms": 100.67457958590225,
+        "mean_ms": 19.259058302268386,
+        "min_ms": 8.688333909958601,
+        "max_ms": 133.50033294409513,
+        "queries_per_second": 51.92361870996658
+      },
+      "disk_read_bytes": 168099840,
+      "disk_read_operations": 37959
+    },
+    {
+      "trial": 0,
+      "branch": "dense",
+      "strategy": "by_shard",
+      "oversampling": 2.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 9.525583824142814,
+        "p95_ms": 23.385122558102005,
+        "p99_ms": 83.4775562025605,
+        "mean_ms": 13.569164155051112,
+        "min_ms": 7.337167393416166,
+        "max_ms": 122.35058285295963,
+        "queries_per_second": 73.6965069162164
+      },
+      "disk_read_bytes": 110313472,
+      "disk_read_operations": 20542
+    },
+    {
+      "trial": 0,
+      "branch": "hybrid",
+      "strategy": "by_shard",
+      "oversampling": 2.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 16.8074790854007,
+        "p95_ms": 49.15431223344053,
+        "p99_ms": 113.47541810944664,
+        "mean_ms": 22.754722610116005,
+        "min_ms": 8.832459338009357,
+        "max_ms": 145.02533432096243,
+        "queries_per_second": 43.946921135194714
+      },
+      "disk_read_bytes": 197218304,
+      "disk_read_operations": 42593
+    },
+    {
+      "trial": 0,
+      "branch": "dense",
+      "strategy": "by_shard",
+      "oversampling": 4.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 13.106603873893619,
+        "p95_ms": 33.09084021020678,
+        "p99_ms": 112.12424417957635,
+        "mean_ms": 17.339062420651317,
+        "min_ms": 7.171249948441982,
+        "max_ms": 181.87749991193414,
+        "queries_per_second": 57.67324528510674
+      },
+      "disk_read_bytes": 144510976,
+      "disk_read_operations": 25984
+    },
+    {
+      "trial": 0,
+      "branch": "hybrid",
+      "strategy": "by_shard",
+      "oversampling": 4.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 19.47206212207675,
+        "p95_ms": 51.544004608876946,
+        "p99_ms": 144.5271081291137,
+        "mean_ms": 26.244331691414118,
+        "min_ms": 11.18237478658557,
+        "max_ms": 195.92829188331962,
+        "queries_per_second": 38.10346598870155
+      },
+      "disk_read_bytes": 254435328,
+      "disk_read_operations": 52282
+    },
+    {
+      "trial": 1,
+      "branch": "dense",
+      "strategy": "by_segment",
+      "oversampling": 1.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 14.556332724168897,
+        "p95_ms": 45.23560430388897,
+        "p99_ms": 93.60317375510917,
+        "mean_ms": 19.305834965780377,
+        "min_ms": 7.037917152047157,
+        "max_ms": 128.80287505686283,
+        "queries_per_second": 51.79781147888716
+      },
+      "disk_read_bytes": 203407360,
+      "disk_read_operations": 35880
+    },
+    {
+      "trial": 1,
+      "branch": "hybrid",
+      "strategy": "by_segment",
+      "oversampling": 1.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 18.270937958732247,
+        "p95_ms": 70.46622857451433,
+        "p99_ms": 138.7467203103004,
+        "mean_ms": 26.718813311308622,
+        "min_ms": 8.123958948999643,
+        "max_ms": 189.0886672772467,
+        "queries_per_second": 37.42681190024088
+      },
+      "disk_read_bytes": 314097664,
+      "disk_read_operations": 62019
+    },
+    {
+      "trial": 1,
+      "branch": "dense",
+      "strategy": "by_segment",
+      "oversampling": 2.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 16.213958617299795,
+        "p95_ms": 40.89849544689058,
+        "p99_ms": 89.85442392993708,
+        "mean_ms": 19.817449199035764,
+        "min_ms": 5.683750379830599,
+        "max_ms": 113.80454199388623,
+        "queries_per_second": 50.460580973693425
+      },
+      "disk_read_bytes": 217845760,
+      "disk_read_operations": 34651
+    },
+    {
+      "trial": 1,
+      "branch": "hybrid",
+      "strategy": "by_segment",
+      "oversampling": 2.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 21.474000066518784,
+        "p95_ms": 70.12976538389914,
+        "p99_ms": 169.78881680406604,
+        "mean_ms": 29.97680333442986,
+        "min_ms": 9.095625020563602,
+        "max_ms": 233.22666669264436,
+        "queries_per_second": 33.35912735069552
+      },
+      "disk_read_bytes": 377245696,
+      "disk_read_operations": 73089
+    },
+    {
+      "trial": 1,
+      "branch": "dense",
+      "strategy": "by_segment",
+      "oversampling": 4.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 17.846853705123067,
+        "p95_ms": 77.35332518350329,
+        "p99_ms": 201.89195912331303,
+        "mean_ms": 29.56688408739865,
+        "min_ms": 7.837249897420406,
+        "max_ms": 297.0775826834142,
+        "queries_per_second": 33.82162276701312
+      },
+      "disk_read_bytes": 513413120,
+      "disk_read_operations": 89116
+    },
+    {
+      "trial": 1,
+      "branch": "hybrid",
+      "strategy": "by_segment",
+      "oversampling": 4.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 24.855895899236202,
+        "p95_ms": 95.62499772291625,
+        "p99_ms": 237.8973319008942,
+        "mean_ms": 36.39496833086014,
+        "min_ms": 10.05837507545948,
+        "max_ms": 354.5652502216399,
+        "queries_per_second": 27.476325598340384
+      },
+      "disk_read_bytes": 468398080,
+      "disk_read_operations": 90091
+    },
+    {
+      "trial": 1,
+      "branch": "dense",
+      "strategy": "by_shard",
+      "oversampling": 1.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 7.7532504219561815,
+        "p95_ms": 23.401635698974115,
+        "p99_ms": 66.59494299441565,
+        "mean_ms": 11.563007589429617,
+        "min_ms": 5.593499634414911,
+        "max_ms": 95.31637467443943,
+        "queries_per_second": 86.48268992871328
+      },
+      "disk_read_bytes": 83783680,
+      "disk_read_operations": 16710
+    },
+    {
+      "trial": 1,
+      "branch": "hybrid",
+      "strategy": "by_shard",
+      "oversampling": 1.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 12.034541694447398,
+        "p95_ms": 65.07457098923622,
+        "p99_ms": 202.2145356051621,
+        "mean_ms": 24.186283377930522,
+        "min_ms": 7.6018329709768295,
+        "max_ms": 268.94712494686246,
+        "queries_per_second": 41.34574892612393
+      },
+      "disk_read_bytes": 173281280,
+      "disk_read_operations": 39055
+    },
+    {
+      "trial": 1,
+      "branch": "dense",
+      "strategy": "by_shard",
+      "oversampling": 2.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 9.915020316839218,
+        "p95_ms": 28.92021029256284,
+        "p99_ms": 79.2724185250698,
+        "mean_ms": 14.189941622316837,
+        "min_ms": 6.288375239819288,
+        "max_ms": 117.77120782062411,
+        "queries_per_second": 70.47245341920771
+      },
+      "disk_read_bytes": 108244992,
+      "disk_read_operations": 20691
+    },
+    {
+      "trial": 1,
+      "branch": "hybrid",
+      "strategy": "by_shard",
+      "oversampling": 2.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 15.408083098009229,
+        "p95_ms": 51.33440252393477,
+        "p99_ms": 131.76545059774054,
+        "mean_ms": 22.568540908396244,
+        "min_ms": 8.507708087563515,
+        "max_ms": 176.8757081590593,
+        "queries_per_second": 44.30946617501386
+      },
+      "disk_read_bytes": 207347712,
+      "disk_read_operations": 44576
+    },
+    {
+      "trial": 1,
+      "branch": "dense",
+      "strategy": "by_shard",
+      "oversampling": 4.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 13.615833362564445,
+        "p95_ms": 25.971739855594922,
+        "p99_ms": 101.8485850701106,
+        "mean_ms": 17.074200930073857,
+        "min_ms": 8.024124894291162,
+        "max_ms": 165.76712485402822,
+        "queries_per_second": 58.567894573539746
+      },
+      "disk_read_bytes": 152797184,
+      "disk_read_operations": 27268
+    },
+    {
+      "trial": 1,
+      "branch": "hybrid",
+      "strategy": "by_shard",
+      "oversampling": 4.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 18.642792012542486,
+        "p95_ms": 47.92772280052303,
+        "p99_ms": 147.095049251802,
+        "mean_ms": 26.100685009732842,
+        "min_ms": 10.897875297814608,
+        "max_ms": 210.65558306872845,
+        "queries_per_second": 38.31317069368501
+      },
+      "disk_read_bytes": 258404352,
+      "disk_read_operations": 53525
+    },
+    {
+      "trial": 2,
+      "branch": "dense",
+      "strategy": "by_segment",
+      "oversampling": 1.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 12.950791511684656,
+        "p95_ms": 44.46509145200251,
+        "p99_ms": 97.84459001384658,
+        "mean_ms": 18.944777520373464,
+        "min_ms": 6.28791656345129,
+        "max_ms": 141.31300011649728,
+        "queries_per_second": 52.784995702619725
+      },
+      "disk_read_bytes": 201601024,
+      "disk_read_operations": 35329
+    },
+    {
+      "trial": 2,
+      "branch": "hybrid",
+      "strategy": "by_segment",
+      "oversampling": 1.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 21.24691684730351,
+        "p95_ms": 66.14473089575765,
+        "p99_ms": 143.69648865424074,
+        "mean_ms": 29.46795342490077,
+        "min_ms": 10.018500033766031,
+        "max_ms": 195.40829164907336,
+        "queries_per_second": 33.93516969369811
+      },
+      "disk_read_bytes": 351072256,
+      "disk_read_operations": 68769
+    },
+    {
+      "trial": 2,
+      "branch": "dense",
+      "strategy": "by_segment",
+      "oversampling": 2.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 15.492249745875597,
+        "p95_ms": 58.52626659907396,
+        "p99_ms": 152.25977235939328,
+        "mean_ms": 24.009640906006098,
+        "min_ms": 7.185833062976599,
+        "max_ms": 216.72137500718236,
+        "queries_per_second": 41.64993570353009
+      },
+      "disk_read_bytes": 338001920,
+      "disk_read_operations": 58106
+    },
+    {
+      "trial": 2,
+      "branch": "hybrid",
+      "strategy": "by_segment",
+      "oversampling": 2.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 20.196457859128714,
+        "p95_ms": 79.93625339586283,
+        "p99_ms": 181.71372638549622,
+        "mean_ms": 29.409135840833187,
+        "min_ms": 8.403416257351637,
+        "max_ms": 264.43579187616706,
+        "queries_per_second": 34.003039239648366
+      },
+      "disk_read_bytes": 355688448,
+      "disk_read_operations": 68861
+    },
+    {
+      "trial": 2,
+      "branch": "dense",
+      "strategy": "by_segment",
+      "oversampling": 4.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 17.000792315229774,
+        "p95_ms": 73.29735450912261,
+        "p99_ms": 214.85009121242865,
+        "mean_ms": 29.020526725798845,
+        "min_ms": 7.670625112950802,
+        "max_ms": 326.03250024840236,
+        "queries_per_second": 34.45836836279798
+      },
+      "disk_read_bytes": 478150656,
+      "disk_read_operations": 82451
+    },
+    {
+      "trial": 2,
+      "branch": "hybrid",
+      "strategy": "by_segment",
+      "oversampling": 4.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 19.638437544927,
+        "p95_ms": 100.64484567847097,
+        "p99_ms": 235.3300381265576,
+        "mean_ms": 33.57081170193851,
+        "min_ms": 7.908416911959648,
+        "max_ms": 351.68037470430136,
+        "queries_per_second": 29.787781388147256
+      },
+      "disk_read_bytes": 465375232,
+      "disk_read_operations": 88888
+    },
+    {
+      "trial": 2,
+      "branch": "dense",
+      "strategy": "by_shard",
+      "oversampling": 1.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 7.316750241443515,
+        "p95_ms": 21.37270607054233,
+        "p99_ms": 63.30442628357549,
+        "mean_ms": 10.96165919676423,
+        "min_ms": 5.209750030189753,
+        "max_ms": 89.83124978840351,
+        "queries_per_second": 91.22706536025036
+      },
+      "disk_read_bytes": 76836864,
+      "disk_read_operations": 15708
+    },
+    {
+      "trial": 2,
+      "branch": "hybrid",
+      "strategy": "by_shard",
+      "oversampling": 1.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 14.077833388000727,
+        "p95_ms": 52.24213320761917,
+        "p99_ms": 112.17044466175128,
+        "mean_ms": 21.777995070442557,
+        "min_ms": 8.146165870130062,
+        "max_ms": 138.56649957597256,
+        "queries_per_second": 45.9179091906957
+      },
+      "disk_read_bytes": 190881792,
+      "disk_read_operations": 43058
+    },
+    {
+      "trial": 2,
+      "branch": "dense",
+      "strategy": "by_shard",
+      "oversampling": 2.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 9.66679211705923,
+        "p95_ms": 25.022866623476126,
+        "p99_ms": 90.3293621586634,
+        "mean_ms": 14.174574157223105,
+        "min_ms": 6.350000388920307,
+        "max_ms": 134.69008263200521,
+        "queries_per_second": 70.54885662934842
+      },
+      "disk_read_bytes": 99192832,
+      "disk_read_operations": 18761
+    },
+    {
+      "trial": 2,
+      "branch": "hybrid",
+      "strategy": "by_shard",
+      "oversampling": 2.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 15.695583773776889,
+        "p95_ms": 49.61978336796161,
+        "p99_ms": 122.21736320760083,
+        "mean_ms": 23.200460020452738,
+        "min_ms": 8.583917282521725,
+        "max_ms": 168.46154211089015,
+        "queries_per_second": 43.10259361747284
+      },
+      "disk_read_bytes": 208281600,
+      "disk_read_operations": 45148
+    },
+    {
+      "trial": 2,
+      "branch": "dense",
+      "strategy": "by_shard",
+      "oversampling": 4.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 12.43197894655168,
+        "p95_ms": 27.658246317878344,
+        "p99_ms": 105.17575622070558,
+        "mean_ms": 16.900136759504676,
+        "min_ms": 7.563249673694372,
+        "max_ms": 163.47787529230118,
+        "queries_per_second": 59.17111880397049
+      },
+      "disk_read_bytes": 150917120,
+      "disk_read_operations": 26973
+    },
+    {
+      "trial": 2,
+      "branch": "hybrid",
+      "strategy": "by_shard",
+      "oversampling": 4.0,
+      "latency": {
+        "samples": 50,
+        "p50_ms": 19.114312482997775,
+        "p95_ms": 47.966201789677136,
+        "p99_ms": 138.54817829094802,
+        "mean_ms": 25.580920791253448,
+        "min_ms": 9.779749903827906,
+        "max_ms": 201.9455418922007,
+        "queries_per_second": 39.091634275413455
+      },
+      "disk_read_bytes": 251641856,
+      "disk_read_operations": 49521
+    }
+  ],
+  "oversampling": [
+    1.0,
+    2.0,
+    4.0
+  ]
+}
