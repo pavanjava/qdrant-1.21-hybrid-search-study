@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Does reading less in Qdrant 1.21 hybrid search lose relevant documents?"
 readme = "README.md"
 authors = [
-    { name = "mantha pavan kumar", email = "manthapavankumar11@gmail.com" }
+    { name = "mantha pavan kumar", email = "" }
 ]
 requires-python = ">=3.14"
 dependencies = [
