@@ -1,0 +1,160 @@
+<mxfile host="Electron">
+  <diagram id="arch" name="Architecture">
+    <mxGraphModel dx="1896" dy="984" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="930" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=22;fontStyle=1;align=left;fontFamily=Helvetica;" value="Qdrant 1.21 hybrid search: does reading less lose anything that matters?" vertex="1">
+          <mxGeometry height="34" width="900" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="g1" parent="1" style="rounded=1;arcSize=3;html=1;fillColor=none;strokeColor=#bbbbbb;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=14;fontFamily=Helvetica;" value="1. Data" vertex="1">
+          <mxGeometry height="400" width="220" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="g2" parent="1" style="rounded=1;arcSize=3;html=1;fillColor=none;strokeColor=#bbbbbb;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=14;fontFamily=Helvetica;" value="2. Encoding (sentence-transformers)" vertex="1">
+          <mxGeometry height="400" width="270" x="300" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="g3" parent="1" style="rounded=1;arcSize=3;html=1;fillColor=none;strokeColor=#bbbbbb;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=14;fontFamily=Helvetica;" value="3. Qdrant 1.21.0 in Docker: hs121_main" vertex="1">
+          <mxGeometry height="400" width="300" x="610" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="g4" parent="1" style="rounded=1;arcSize=3;html=1;fillColor=none;strokeColor=#bbbbbb;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=14;fontFamily=Helvetica;" value="4. Query (Query API)" vertex="1">
+          <mxGeometry height="400" width="610" x="950" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="docs" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#999999;" value="&lt;b&gt;TREC-COVID corpus&lt;/b&gt;&lt;br&gt;BEIR via ir_datasets&lt;br&gt;171,332 documents" vertex="1">
+          <mxGeometry height="80" width="180" x="60" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="queries" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#999999;" value="&lt;b&gt;50 queries&lt;/b&gt;&lt;br&gt;text and narrative fields" vertex="1">
+          <mxGeometry height="70" width="180" x="60" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="qrels" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#999999;" value="&lt;b&gt;Human judgements&lt;/b&gt;&lt;br&gt;66,336 qrels&lt;br&gt;relevant = 1 or higher" vertex="1">
+          <mxGeometry height="70" width="180" x="60" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="dense" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Dense encoder&lt;/b&gt;&lt;br&gt;google/embeddinggemma-2&lt;br&gt;768d float32&lt;br&gt;MPS; over 2048 tokens on CPU" vertex="1">
+          <mxGeometry height="90" width="230" x="320" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="sparse" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;b&gt;Sparse encoder&lt;/b&gt;&lt;br&gt;granite-embedding-30m-sparse&lt;br&gt;learned term weights" vertex="1">
+          <mxGeometry height="80" width="230" x="320" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="cache" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#999999;" value="&lt;b&gt;Vector cache&lt;/b&gt;&lt;br&gt;dense and sparse, cache/main/*.npz&lt;br&gt;chunked and resumable" vertex="1">
+          <mxGeometry height="70" width="230" x="320" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="qdense" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Dense vectors&lt;/b&gt;&lt;br&gt;originals on disk (cold)&lt;br&gt;TurboQuant 2-bit in RAM (pinned)&lt;br&gt;HNSW, cosine" vertex="1">
+          <mxGeometry height="90" width="260" x="630" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="qsparse" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;b&gt;Sparse vectors&lt;/b&gt;&lt;br&gt;inverted index" vertex="1">
+          <mxGeometry height="80" width="260" x="630" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="qcfg" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;Collection&lt;/b&gt;&lt;br&gt;1 shard, 8 segments, optimizer frozen&lt;br&gt;&lt;b&gt;rescoring_strategy&lt;/b&gt; (E2):&lt;br&gt;by_segment or by_shard" vertex="1">
+          <mxGeometry height="90" width="260" x="630" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="pdense" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Dense prefetch&lt;/b&gt;&lt;br&gt;oversampling 1, 2, 4&lt;br&gt;rescore with originals&lt;br&gt;limit 100" vertex="1">
+          <mxGeometry height="90" width="200" x="970" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="psparse" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;b&gt;Sparse prefetch&lt;/b&gt;&lt;br&gt;&lt;b&gt;max_sparse_dims&lt;/b&gt; (E1):&lt;br&gt;uncut, 128, 64, 32, 16, 8&lt;br&gt;limit 100" vertex="1">
+          <mxGeometry height="80" width="200" x="970" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="rrf" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;RRF fusion&lt;/b&gt;&lt;br&gt;hybrid ranking" vertex="1">
+          <mxGeometry height="70" width="140" x="1215" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="out" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;Results&lt;/b&gt;&lt;br&gt;top documents plus&lt;br&gt;&lt;b&gt;with_prefetch_scores&lt;/b&gt; (E3)" vertex="1">
+          <mxGeometry height="80" width="150" x="1390" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="exact" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#999999;" value="&lt;b&gt;Exact dense (reference)&lt;/b&gt;&lt;br&gt;quantization ignored" vertex="1">
+          <mxGeometry height="60" width="200" x="970" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="g1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;" target="g2" value="text">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="dense" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;" target="qdense" value="upload">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="sparse" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;" target="qsparse" value="upload">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" edge="1" parent="1" source="qdense" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;" target="pdense" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" edge="1" parent="1" source="qsparse" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;" target="psparse" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" edge="1" parent="1" source="pdense" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;" target="rrf" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" edge="1" parent="1" source="psparse" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;" target="rrf" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" edge="1" parent="1" source="rrf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;" target="out" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g5" parent="1" style="rounded=1;arcSize=3;html=1;fillColor=none;strokeColor=#bbbbbb;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=14;fontFamily=Helvetica;" value="5. Experiments and evaluation" vertex="1">
+          <mxGeometry height="200" width="1520" x="40" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;b&gt;E1: approximate sparse search&lt;/b&gt;&lt;br&gt;Are the documents lost by cutting query terms relevant?&lt;br&gt;Uncut vs cut, sparse and hybrid" vertex="1">
+          <mxGeometry height="100" width="330" x="60" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;E2: per-shard rescoring&lt;/b&gt;&lt;br&gt;How much disk reading is saved, and does quality drop?&lt;br&gt;Warm runs, and cold runs (restart, clear page cache)" vertex="1">
+          <mxGeometry height="100" width="330" x="420" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;E3: per-prefetch scores&lt;/b&gt;&lt;br&gt;Which stage lost a relevant document?&lt;br&gt;sparse, dense, fusion or truncation" vertex="1">
+          <mxGeometry height="100" width="330" x="780" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="metrics" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;b&gt;Quality metrics&lt;/b&gt;&lt;br&gt;nDCG@10, recall@100, overlap, MRR, MAP&lt;br&gt;lost docs: relevant, not relevant, unjudged&lt;br&gt;paired bootstrap 95% CI&lt;br&gt;latency, disk reads, disk size, RAM" vertex="1">
+          <mxGeometry height="130" width="360" x="1180" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" edge="1" parent="1" source="out" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.75;entryY=0;" target="metrics" value="ranked lists">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" edge="1" parent="1" source="qrels" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.1;entryY=0;" target="metrics" value="judgements">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g6" parent="1" style="rounded=1;arcSize=3;html=1;fillColor=none;strokeColor=#bbbbbb;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=14;fontFamily=Helvetica;" value="6. Driver: main.py --phase p0 ... p6 (settings from .env)" vertex="1">
+          <mxGeometry height="140" width="1520" x="40" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="p0" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#999999;" value="&lt;b&gt;p0&lt;/b&gt;&lt;br&gt;verify features" vertex="1">
+          <mxGeometry height="60" width="140" x="60" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#999999;" value="&lt;b&gt;p1&lt;/b&gt;&lt;br&gt;encode and ingest" vertex="1">
+          <mxGeometry height="60" width="140" x="230" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="e37" edge="1" parent="1" source="p0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;" target="p1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#999999;" value="&lt;b&gt;p2&lt;/b&gt;&lt;br&gt;baseline and sanity" vertex="1">
+          <mxGeometry height="60" width="140" x="400" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="e39" edge="1" parent="1" source="p1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;" target="p2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#999999;" value="&lt;b&gt;p3&lt;/b&gt;&lt;br&gt;E1" vertex="1">
+          <mxGeometry height="60" width="140" x="570" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="e41" edge="1" parent="1" source="p2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;" target="p3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#999999;" value="&lt;b&gt;p4&lt;/b&gt;&lt;br&gt;E2" vertex="1">
+          <mxGeometry height="60" width="140" x="740" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="e43" edge="1" parent="1" source="p3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;" target="p4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#999999;" value="&lt;b&gt;p5&lt;/b&gt;&lt;br&gt;E3" vertex="1">
+          <mxGeometry height="60" width="140" x="910" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="e45" edge="1" parent="1" source="p4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;" target="p5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p6" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#f5f5f5;strokeColor=#999999;" value="&lt;b&gt;p6&lt;/b&gt;&lt;br&gt;report" vertex="1">
+          <mxGeometry height="60" width="140" x="1080" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="e47" edge="1" parent="1" source="p5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;" target="p6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="files" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fontFamily=Helvetica;fontSize=12;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;b&gt;results/&lt;/b&gt;&lt;br&gt;JSON, CSV, charts&lt;br&gt;report.md, report.html" vertex="1">
+          <mxGeometry height="70" width="250" x="1290" y="795" as="geometry" />
+        </mxCell>
+        <mxCell id="e49" edge="1" parent="1" source="p6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#555555;fontSize=11;labelBackgroundColor=#ffffff;" target="files" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
